@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS transactions (
   transaction_id SERIAL PRIMARY KEY,
   account_id INT NOT NULL REFERENCES accounts(account_id),
   operation_type_id INT NOT NULL REFERENCES operation_types(id),
-  amount NUMERIC(12,2) NOT NULL,
+  amount_cents INT NOT NULL,
   event_date TIMESTAMP NOT NULL
 );
 

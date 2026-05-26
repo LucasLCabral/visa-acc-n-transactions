@@ -1,6 +1,9 @@
 package models
 
-import "time"
+import (
+	"math"
+	"time"
+)
 
 // OperationTypeID represents the ID of an operation type
 type OperationTypeID int
@@ -39,4 +42,12 @@ type CreateTransactionRequest struct {
 	OperationTypeID OperationTypeID `json:"operation_type_id"`
 	Amount          float64         `json:"amount"`
 	EventDate       time.Time       `json:"event_date"`
+}
+
+func (r CreateTransactionRequest) AmountCents() int {
+	return int(math.Round(r.Amount * 100))
+}
+
+func (Transaction) AmountFromCents(cents int) float64 {
+	return float64(cents) / 100
 }
