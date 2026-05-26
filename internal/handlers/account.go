@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"strconv"
 
 	"github.com/LucasLCabral/visa-acc-n-transactions/internal/models"
 	"github.com/LucasLCabral/visa-acc-n-transactions/internal/service"
@@ -40,5 +41,36 @@ func (h *AccountHandler) CreateAccount(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(account)
+}
+
+func (h *AccountHandler) GetByAccountID(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	accountIDStr := r.URL.Query().Get("account_id")
+	if accountIDStr == "" {
+		http.Error(w, `{"error":"account_id query parameter is required"}`, http.StatusBadRequest)
+		return
+	}
+
+	accountID, err := strconv.Atoi(accountIDStr)
+	if err != nil {
+		http.Error(w, `{"error":"invalid account_id"}`, http.StatusBadRequest)
+		return
+	}
+
+	account, err := h.service.GetByAccountID(accountID)
+	if err != nil {
+		log.Printf("error getting account: %v", err)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusNotFound)
+		json.NewEncoder(w).Encode(models.ErrorResponse{Error: err.Error()})
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(account)
 }
