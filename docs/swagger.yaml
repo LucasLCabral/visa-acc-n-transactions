@@ -1,0 +1,40 @@
+openapi: 3.0.0
+info:
+  title: Visa Account & Transactions API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /accounts:
+    post:
+      summary: Create an account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                account_id:
+                  type: integer
+                document_number:
+                  type: string
+      responses:
+        '201':
+          description: Created
+  /transactions:
+    get:
+      summary: List transactions for an account
+      parameters:
+        - in: query
+          name: account_id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: OK
