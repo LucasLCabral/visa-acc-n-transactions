@@ -50,9 +50,9 @@ func (h *AccountHandler) GetByAccountID(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	accountIDStr := r.URL.Query().Get("account_id")
+	accountIDStr := r.PathValue("account_id")
 	if accountIDStr == "" {
-		http.Error(w, `{"error":"account_id query parameter is required"}`, http.StatusBadRequest)
+		http.Error(w, `{"error":"account_id is required"}`, http.StatusBadRequest)
 		return
 	}
 
