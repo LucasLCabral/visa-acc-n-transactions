@@ -3,6 +3,7 @@ package service
 import (
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/LucasLCabral/visa-acc-n-transactions/internal/models"
 	"github.com/LucasLCabral/visa-acc-n-transactions/internal/repository"
@@ -29,5 +30,5 @@ func (s *DefaultTransactionService) CreateTransaction(req *models.CreateTransact
 		return nil, err
 	}
 
-	return s.transactionRepo.Create(req)
+	return s.transactionRepo.Create(req, time.Now())
 }

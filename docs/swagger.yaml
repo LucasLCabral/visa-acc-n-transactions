@@ -141,7 +141,6 @@ components:
         - account_id
         - operation_type_id
         - amount
-        - event_date
       properties:
         account_id:
           type: integer
@@ -154,10 +153,6 @@ components:
           type: number
           format: float
           example: 150.75
-        event_date:
-          type: string
-          format: date-time
-          example: "2026-05-25T10:30:00Z"
     ErrorResponse:
       type: object
       properties:

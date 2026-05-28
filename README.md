@@ -157,8 +157,7 @@ Content-Type: application/json
 {
   "account_id": 1,
   "operation_type_id": 1,
-  "amount": 150.75,
-  "event_date": "2026-05-25T10:30:00Z"
+  "amount": 150.75
 }
 ```
 
@@ -173,6 +172,8 @@ Content-Type: application/json
   "event_date": "2026-05-25T10:30:00Z"
 }
 ```
+
+The `event_date` is set automatically by the server at creation time.
 
 Transactions require a valid `account_id`. If the account does not exist, the API returns `400 Bad Request`.
 

@@ -41,7 +41,6 @@ type CreateTransactionRequest struct {
 	AccountID       int             `json:"account_id"`
 	OperationTypeID OperationTypeID `json:"operation_type_id"`
 	Amount          float64         `json:"amount"`
-	EventDate       time.Time       `json:"event_date"`
 }
 
 func (r CreateTransactionRequest) AmountCents() int {
