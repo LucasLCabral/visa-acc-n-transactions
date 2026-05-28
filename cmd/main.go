@@ -35,6 +35,8 @@ func main() {
 		w.WriteHeader(200)
 		w.Write([]byte("ok"))
 	})
+	mux.HandleFunc("/swagger", handlers.ServeSwaggerUI)
+	mux.HandleFunc("/swagger/openapi.yaml", handlers.ServeOpenAPI)
 	mux.HandleFunc("/accounts", accountHandler.CreateAccount)
 	mux.HandleFunc("/accounts/{account_id}", accountHandler.GetByAccountID)
 	mux.HandleFunc("/transactions", transactionHandler.CreateTransaction)
