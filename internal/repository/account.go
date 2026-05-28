@@ -2,9 +2,16 @@ package repository
 
 import (
 	"database/sql"
+	"errors"
 	"fmt"
 
 	"github.com/LucasLCabral/visa-acc-n-transactions/internal/models"
+	"github.com/lib/pq"
+)
+
+var (
+	ErrAccountNotFound     = errors.New("account not found")
+	ErrDuplicateDocument   = errors.New("document_number already exists")
 )
 
 type AccountRepository interface {
@@ -29,7 +36,10 @@ func (r *PostgresAccountRepository) Create(req *models.CreateAccountRequest) (*m
 	).Scan(&accountID)
 
 	if err != nil {
-		return nil, fmt.Errorf("failed to create account: %w", err)
+		if isUniqueViolation(err) {
+			return nil, ErrDuplicateDocument
+		}
+		return nil, fmt.Errorf("create account: %w", err)
 	}
 
 	return &models.Account{
@@ -47,11 +57,19 @@ func (r *PostgresAccountRepository) GetByAccountID(accountID int) (*models.Accou
 	).Scan(&accountID, &docNumber)
 
 	if err != nil {
-		return nil, fmt.Errorf("failed to get account: %w", err)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, ErrAccountNotFound
+		}
+		return nil, fmt.Errorf("get account: %w", err)
 	}
 
 	return &models.Account{
 		AccountID:      accountID,
 		DocumentNumber: docNumber,
 	}, nil
+}
+
+func isUniqueViolation(err error) bool {
+	var pqErr *pq.Error
+	return errors.As(err, &pqErr) && pqErr.Code == "23505"
 }
